@@ -26,10 +26,12 @@ nav.main a{opacity:.92;padding:10px 2px}nav.main a:hover{color:var(--gold2)}
 .burger{display:none;margin-left:auto;width:52px;height:52px;border:1px solid rgba(228,200,135,.45);border-radius:14px;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .burger span{display:block;width:24px;height:2.5px;background:var(--cream);border-radius:2px;transition:.25s}
 .burger.open span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0}.burger.open span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
-.mnav{display:none;background:var(--green2);padding:8px 22px 22px;border-top:1px solid rgba(228,200,135,.2)}
+.mnav{display:none;position:fixed;top:68px;left:0;right:0;bottom:0;height:calc(100dvh - 68px);overflow-y:auto;background:var(--green2);padding:8px 22px 28px;border-top:1px solid rgba(228,200,135,.2);z-index:59}
 .mnav.open{display:block}
 .mnav a{display:flex;justify-content:space-between;align-items:center;padding:15px 2px;font-weight:700;font-size:17px;border-bottom:1px solid rgba(247,240,225,.12);min-height:52px}
-.mnav .btn{width:100%;margin-top:16px;border-bottom:0}
+.mnav a.btn{width:100%;margin-top:16px;border-bottom:0;justify-content:center;text-align:center}
+body.menu-open{overflow:hidden}
+body.menu-open .sticky{display:none!important}
 /* hero */
 .hero{background:radial-gradient(900px 520px at 85% -10%,#1d4a38 0,transparent 60%),linear-gradient(160deg,var(--green2),var(--green) 65%,#17402f);color:var(--cream);padding:118px 0 64px;position:relative;overflow:hidden}
 .hero:before{content:"✦ ✦ ✦";position:absolute;top:92px;right:26px;color:rgba(228,200,135,.35);letter-spacing:14px;font-size:13px}
@@ -113,7 +115,7 @@ footer{background:var(--green2);color:#cbbd9f;padding:38px 0 110px;font-size:14.
 </div>
 <nav class="mnav" id="mnav">
 <a href="#hampers">Hampers <span>→</span></a><a href="#cara-pesan">Cara Pesan <span>→</span></a><a href="#jadwal">Jadwal Batch 1 <span>→</span></a><a href="#pesan">Form Pemesanan <span>→</span></a><a href="#faq">Tanya Jawab <span>→</span></a>
-<a class="btn" href="https://wa.me/6285720666882?text=Halo%20Hammpers%20Kuker%2C%20saya%20mau%20ikut%20PO%20Batch%201%20hampers%20Lebaran%202027.%20Boleh%20minta%20katalog%20paket%20dan%20harganya%3F" target="_blank" rel="noopener">Pesan via WhatsApp</a>
+<a class="btn" href="https://wa.me/6285720666882?text=Halo%20Hammpers%20Kuker%2C%20saya%20mau%20ikut%20PO%20Batch%201%20hampers%20Lebaran%202027.%20Boleh%20minta%20katalog%20paket%20dan%20harganya%3F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>Pesan via WhatsApp</a>
 </nav></header>
 
 <main id="atas">
@@ -211,8 +213,8 @@ footer{background:var(--green2);color:#cbbd9f;padding:38px 0 110px;font-size:14.
 <script>
 var WA='https://wa.me/6285720666882?text=';
 var burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
-function closeMenu(){mnav.classList.remove('open');burger.classList.remove('open');burger.setAttribute('aria-expanded','false')}
-burger.addEventListener('click',function(){var o=mnav.classList.toggle('open');burger.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)});
+function closeMenu(){mnav.classList.remove('open');burger.classList.remove('open');document.body.classList.remove('menu-open');burger.setAttribute('aria-expanded','false')}
+burger.addEventListener('click',function(){var o=mnav.classList.toggle('open');burger.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o)});
 mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
 document.getElementById('orderForm').addEventListener('submit',function(e){
